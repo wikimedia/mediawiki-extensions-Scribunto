@@ -65,12 +65,23 @@ do
 	local pairs = pairs
 	local setmetatable = setmetatable
 	local type = type
+	local cloneHandlers = {}
 	local function recursiveClone( val, tableRefs )
+		local mt = getmetatable( val )
+		if mt == false then
+			for i = 1, #cloneHandlers do
+				local cloned = cloneHandlers[i]( val )
+				if cloned ~= nil then
+					tableRefs[val] = cloned
+					return cloned
+				end
+			end
+		end
+
 		local retVal = {}
 		-- Encode circular references correctly
 		tableRefs[val] = retVal
 
-		local mt = getmetatable( val )
 		if mt then
 			setmetatable( retVal, tableRefs[mt] or recursiveClone( mt, tableRefs ) )
 		end
@@ -90,6 +101,10 @@ do
 			return val
 		end
 		return recursiveClone( val, {} )
+	end
+
+	function mw.registerCloneHandler( fn )
+		cloneHandlers[#cloneHandlers + 1] = fn
 	end
 end
 

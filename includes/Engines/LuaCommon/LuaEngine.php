@@ -61,6 +61,7 @@ abstract class LuaEngine extends ScribuntoEngineBase {
 		'mw.html' => HtmlLibrary::class,
 		'mw.hash' => HashLibrary::class,
 		'mw.svg' => SvgLibrary::class,
+		'mw.date' => DateLibrary::class,
 	];
 
 	/**
