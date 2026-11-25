@@ -200,10 +200,18 @@ local function test_visibleCategories()
 	if #cat ~= 1 then
 		return 'error'
 	end
-	if cat[1] == 'ScribuntoTest NonExistCat'
+	if cat[1] == 'ScribuntoTest NonExistCat' then
 		return 'did not error'
 	end
 	return 'error'
+end
+
+local function test_visibleCategories_empty()
+	local cat = mw.title.new( 'ScribuntoTestPage' ).visibleCategories
+	if #cat ~= 0 then
+		return 'error'
+	end
+	return 'did not error'
 end
 
 -- Tests
@@ -564,6 +572,7 @@ local tests = {
 	},
 	{ name = "Title.categories", func = test_categories, expect = { 'did not error' } },
 	{ name = "Title.visibleCategories", func = test_visibleCategories, expect = { 'did not error' } },
+	{ name = "Title.visibleCategories (empty)", func = test_visibleCategories_empty, expect = { 'did not error' } },
 }
 
 return testframework.getTestProvider( tests )

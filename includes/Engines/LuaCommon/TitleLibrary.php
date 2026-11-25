@@ -581,6 +581,9 @@ class TitleLibrary extends LibraryBase {
 						includeHidden: true,
 						hasIncrementedExpensive: true
 					);
+					if ( !$allCatNames ) {
+						return [];
+					}
 					$query = $this
 						->connectionProvider
 						->getReplicaDatabase()
