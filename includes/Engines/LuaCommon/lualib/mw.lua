@@ -516,6 +516,7 @@ local function newEnv()
 
 	-- These are unsafe
 	env.mw.makeProtectedEnvFuncs = nil
+	env.mw.registerCloneHandler = nil
 	env.mw.executeModule = nil
 	env.mw.callModuleFunction = nil
 
