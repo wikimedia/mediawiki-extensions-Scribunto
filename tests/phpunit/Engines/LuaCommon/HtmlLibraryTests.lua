@@ -87,6 +87,17 @@ local function testCssRemoval()
 	return getEmptyTestDiv():css( 'color', 'red' ):css( 'color', nil )
 end
 
+local function testCssOverrideOrder()
+	return getEmptyTestDiv()
+		:css( 'border-left-color', 'purple' )
+		:css( 'border', '1px solid white' )
+		:css( 'border-left-color', 'brown' )
+end
+
+local function testCssOverrideAfterCssText()
+	return getEmptyTestDiv():css( 'color', 'red' ):cssText( 'color:blue' ):css( 'color', 'green' )
+end
+
 local function testComplex()
 	local builder = getEmptyTestDiv()
 
@@ -344,6 +355,12 @@ local tests = {
 	},
 	{ name = 'mw.html.css (removal)', func = testCssRemoval, type='ToString',
 		expect = { '<div></div>' }
+	},
+	{ name = 'mw.html.css (override keeps the order of calls)', func = testCssOverrideOrder, type='ToString',
+		expect = { '<div style="border:1px solid white;border-left-color:brown"></div>' }
+	},
+	{ name = 'mw.html.css (override after cssText)', func = testCssOverrideAfterCssText, type='ToString',
+		expect = { '<div style="color:blue;color:green"></div>' }
 	},
 	{ name = 'mw.html complex test', func = testComplex, type='ToString',
 		expect = {
