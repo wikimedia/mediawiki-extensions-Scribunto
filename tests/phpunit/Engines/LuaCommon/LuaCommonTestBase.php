@@ -563,6 +563,17 @@ abstract class LuaCommonTestBase extends LuaEngineTestBase {
 			'extensionTag works for {{#tag:pre|foo|style=margin-left: 1.6em}}'
 		);
 
+		// string.sub() cuts the three-byte dash after its first byte, which is
+		// not valid UTF-8; it must be repaired before the parser sees it (T414329)
+		$ret = $engine->runConsole( [
+			'question' => '=mw.getCurrentFrame():extensionTag( "pre", string.sub( "aaa—b", 1, 4 ) )',
+		] + $args );
+		$this->assertSame(
+			"<pre>aaa\u{FFFD}</pre>",
+			$parser->getStripState()->unstripBoth( $ret['return'] ),
+			'extensionTag repairs invalid UTF-8'
+		);
+
 		// Test calling a non-existent function
 		try {
 			$engine->runConsole( [

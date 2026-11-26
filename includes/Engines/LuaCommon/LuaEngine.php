@@ -17,6 +17,7 @@ use MediaWiki\Parser\PPNode;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
 use RuntimeException;
+use UtfNormal\Validator;
 use Wikimedia\Message\MessageValue;
 use Wikimedia\ScopedCallback;
 
@@ -915,6 +916,7 @@ abstract class LuaEngine extends ScribuntoEngineBase {
 	 */
 	public function expandTemplate( $frameId, $titleText, $args ) {
 		$frame = $this->getFrameById( $frameId );
+		$args = self::cleanUpUtf8( $args );
 		$title = Title::newFromText( $titleText, NS_TEMPLATE );
 		if ( !$title ) {
 			throw new LuaError( "expandTemplate: invalid title \"$titleText\"" );
@@ -962,7 +964,7 @@ abstract class LuaEngine extends ScribuntoEngineBase {
 		$frame = $this->getFrameById( $frameId );
 
 		# Make zero-based, without screwing up named args
-		$args = array_merge( [], $args );
+		$args = array_merge( [], self::cleanUpUtf8( $args ) );
 
 		# Sort, since we can't rely on the order coming in from Lua
 		uksort( $args, static function ( $a, $b ) {
@@ -1056,12 +1058,43 @@ abstract class LuaEngine extends ScribuntoEngineBase {
 		$frame->getArguments();
 		$this->getInterpreter()->unpauseUsageTimer();
 
+		if ( !mb_check_encoding( $text, 'UTF-8' ) ) {
+			$text = Validator::cleanUp( $text );
+		}
 		$text = $this->doCachedExpansion( $frame, $text,
 			[
 				'frameId' => $frameId,
 				'inputText' => $text
 			] );
 		return [ $text ];
+	}
+
+	/**
+	 * Replace invalid UTF-8 in the strings that a frame method passes to the parser.
+	 *
+	 * Lua's string library works on bytes, so string.sub() and the like can cut a
+	 * character in half. The output of #invoke is cleaned up in Hooks::invokeHook(),
+	 * but text given to the parser directly is not, and the parser can fail on it,
+	 * for example in a <gallery> made with frame:extensionTag() (T414329).
+	 *
+	 * Valid input is the common case, so it is returned as it is, without a copy.
+	 *
+	 * @param array $args
+	 * @return array
+	 */
+	private static function cleanUpUtf8( array $args ): array {
+		// @phan-suppress-next-line PhanTypeMismatchArgumentInternalProbablyReal
+		if ( mb_check_encoding( $args, 'UTF-8' ) ) {
+			return $args;
+		}
+		$clean = [];
+		foreach ( $args as $key => $value ) {
+			if ( is_string( $key ) ) {
+				$key = Validator::cleanUp( $key );
+			}
+			$clean[$key] = is_string( $value ) ? Validator::cleanUp( $value ) : $value;
+		}
+		return $clean;
 	}
 
 	/**
