@@ -355,14 +355,13 @@ methodtable.css = function( t, name, val )
 	checkTypeMulti( 'css', 1, name, { 'string', 'number' } )
 	checkTypeMulti( 'css', 2, val, { 'string', 'number', 'nil' } )
 
+	-- Remove the old value instead of replacing it in place, so that the new
+	-- value is added at the end and wins over any property set in between,
+	-- for example a shorthand like 'border' (T297671)
 	for i, prop in ipairs( t.styles ) do
 		if prop.name == name then
-			if val ~= nil then
-				prop.val = val
-			else
-				table.remove( t.styles, i )
-			end
-			return t
+			table.remove( t.styles, i )
+			break
 		end
 	end
 
