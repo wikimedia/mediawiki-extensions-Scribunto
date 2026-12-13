@@ -6,8 +6,8 @@ use MediaWiki\Category\Category;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\SiteStats\SiteStats;
-use MediaWiki\Specials\SpecialVersion;
 use MediaWiki\Title\Title;
+use MediaWiki\Utils\GitInfo;
 use MediaWiki\WikiMap\WikiMap;
 
 class SiteLibrary extends LibraryBase {
@@ -39,8 +39,8 @@ class SiteLibrary extends LibraryBase {
 			'server' => $config->get( MainConfigNames::Server ),
 			'scriptPath' => $config->get( MainConfigNames::ScriptPath ),
 			'stylePath' => $config->get( MainConfigNames::StylePath ),
-			'currentVersion' => SpecialVersion::getVersion(
-				'', $parser ? $parser->getTargetLanguage() : $contLang
+			'currentVersion' => GitInfo::getMediaWikiVersion(
+				lang: $parser ? $parser->getTargetLanguage() : $contLang
 			),
 			'wikiId' => WikiMap::getCurrentWikiId(),
 		];
