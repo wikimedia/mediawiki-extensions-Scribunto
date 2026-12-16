@@ -5,9 +5,11 @@
 			"Misibacsi",
 			"TK-999",
 			"Tacsipacsi",
-			"Tgr"
+			"Tgr",
+			"Dj"
 		]
 	},
+	"content-model-scribunto": "Scribunto-modul",
 	"scribunto-desc": "Keretrendszer a parancsnyelvek MediaWiki-lapokba történő beágyazására",
 	"scribunto-line": "a(z) $1. sorban",
 	"scribunto-module-line": "a(z) $1 modulban a(z) $2. sorban",
@@ -33,13 +35,14 @@
 	"scribunto-common-timeout": "A parancsfájlok futtatására lefoglalt idő lejárt.",
 	"scribunto-common-oom": "A parancsfájlok futtatásához engedélyezett memória mennyisége túl lett lépve.",
 	"scribunto-common-backtrace": "Backtrace:",
-	"scribunto-common-no-details": "Nem érhetők el további részletek.",
+	"scribunto-common-no-details": "Nem állnak rendelkezésre adatok a kód helyéről.",
 	"scribunto-lua-in-function": "a(z) \"$1\" függvényben",
 	"scribunto-lua-in-main": "a fő részben",
 	"scribunto-lua-in-function-at": "a(z) $1 függvényben, $2. sorban",
 	"scribunto-lua-error-location": "Lua-hiba $1: $2",
 	"scribunto-lua-error": "Lua-hiba:  $2.",
 	"scribunto-lua-notarrayreturn": "Parancsfájl-hiba: A modul egy $2 értékkel tért vissza, pedig egy tömböt kellene exportálnia.",
+	"scribunto-lua-warning": "Szkripttel kapcsolatos figyelmeztetés: $1",
 	"scribunto-luastandalone-proc-error": "Lua-hiba: Folyamat létrehozása sikertelen.",
 	"scribunto-luastandalone-proc-error-msg": "Lua-hiba: Folyamat létrehozása sikertelen: $2",
 	"scribunto-luastandalone-proc-error-proc-open": "Lua-hiba: Folyamat létrehozása sikertelen: a proc_open függvény nem elérhető. Ellenőrizd a PHP „disable_functions” konfigurációs direktíváját.",
@@ -54,11 +57,16 @@
 	"scribunto-limitreport-timeusage": "Lua-időhasználat",
 	"scribunto-limitreport-timeusage-value": "$1/$2 másodperc",
 	"scribunto-limitreport-virtmemusage": "Lua virtuális mérete",
+	"scribunto-limitreport-virtmemusage-value": "$1/$2 {{PLURAL:$2|bájt}}",
 	"scribunto-limitreport-estmemusage": "Lua becsült memóriahasználata",
+	"scribunto-limitreport-estmemusage-value": "$1 {{PLURAL:$1|bájt}}",
 	"scribunto-limitreport-memusage": "Lua memóriahasználata",
+	"scribunto-limitreport-memusage-value": "$1/$2 {{PLURAL:$2|bájt}}",
 	"scribunto-limitreport-profile": "Lua-profil",
 	"scribunto-limitreport-profile-ms": "$1 ms",
 	"scribunto-limitreport-logs": "Lua-naplók",
 	"nstab-module": "Modul",
-	"tooltip-ca-nstab-module": "Modullap megtekintése"
+	"tooltip-ca-nstab-module": "Modullap megtekintése",
+	"namespaceinfo-description-ns828": "A wikilapokról meghívható Lua-kódmodulok és dokumentációs lapjaik számára fenntartott névtér",
+	"namespaceinfo-description-ns829": "A modulok és dokumentációjuk vitalapjai"
 }
