@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"scribunto-lua-error": "لوا غلطی:$2."
+	"scribunto-common-error-category-desc": "ورقے تے شامل ماڈیولاں تے عمل کرݨ وچ غلطی تھئی۔",
+	"scribunto-lua-error": "لوا غلطی:$2.",
+	"scribunto-module-with-errors-category-desc": "ماڈیول وچ غلطی ہے۔"
 }
