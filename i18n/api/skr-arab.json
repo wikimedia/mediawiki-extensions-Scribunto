@@ -1,0 +1,13 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-scribunto-console-summary": "Scribunto کنسول توں XHR درخواستاں پوریاں کرݨ کیتے اندرونی ماڈیول۔",
+	"apihelp-scribunto-console-param-title": "جانچ کرݨ آلے ماڈیول دا عنوان۔",
+	"apihelp-scribunto-console-param-content": "ماڈیول دا نواں مواد۔",
+	"apihelp-scribunto-console-param-session": "سیشن ٹوکن۔",
+	"apihelp-scribunto-console-param-question": "سکرپٹ دے طور تے جانچݨ آلی اڳلی سطر۔",
+	"apihelp-scribunto-console-param-clear": "موجودہ سیشن حالت صاف کرݨ کیتے مقرر کرو۔"
+}
