@@ -4,7 +4,7 @@ namespace MediaWiki\Extension\Scribunto\Engines\LuaCommon;
 
 use LogicException;
 use MediaWiki\Content\Content;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\Language\Language;
 use MediaWiki\Logger\LoggerFactory;
@@ -560,7 +560,7 @@ class TitleLibrary extends LibraryBase {
 				if ( $includeHidden ) {
 					$query = $this
 						->connectionProvider
-						->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN )
+						->getReplicaDatabase( VirtualDomains::LINKS )
 						->newSelectQueryBuilder();
 					$catNames = $query
 						->select( 'lt_title' )
