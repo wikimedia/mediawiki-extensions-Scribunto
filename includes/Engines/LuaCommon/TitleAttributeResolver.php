@@ -2,8 +2,8 @@
 
 namespace MediaWiki\Extension\Scribunto\Engines\LuaCommon;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Parser\ParserOutputFlags;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 
 /**
